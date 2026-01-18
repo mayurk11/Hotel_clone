@@ -1,0 +1,63 @@
+{% extends "utils/base.html" %}
+
+{% block start %}
+
+<div class="container mt-5 pt-5 pb-5">
+
+  <!-- Search Bar -->
+  <div class="col-6 mx-auto">
+    <form class="d-flex" method="GET">
+      <input type="text" name="search" class="form-control" placeholder="Search">
+      <select class="form-control mx-2" name="sort_by">
+        <option value="">Choose</option>
+        <option value="sort_low">Sort by Low to High</option>
+        <option value="sort_high">Sort by High to Low</option>
+      </select>
+      <button type="submit" class="btn btn-warning">Search</button>
+    </form>
+  </div>
+
+  <!-- Hotels -->
+  <div class="row mt-4">
+    {% for hotel in hotels %}
+      <div class="col-md-3 mt-3">
+        <div class="card shadow" style="width: 18rem;">
+
+          <!-- Hotel Image -->
+          {% if hotel.hotel_images.first %}
+            <img src="{{ hotel.hotel_images.first.image.url }}" class="card-img-top" alt="Hotel Image">
+          {% else %}
+            <img src="https://t4.ftcdn.net/jpg/04/70/29/97/360_F_470299797_UD0eoVMMSUbHCcNJCdv2t8B2g1GVqYgs.jpg" class="card-img-top">
+          {% endif %}
+
+          <div class="card-body">
+            <h5 class="card-title">{{ hotel.hotel_name }}</h5>
+
+            <small>📞 {{ hotel.hotel_owner.phone_number }}</small>
+
+            <!-- Amenities -->
+            <div class="mt-2">
+              {% for amenity in hotel.ameneties.all %}
+                <span class="badge text-bg-primary">{{ amenity.name }}</span>
+              {% endfor %}
+            </div>
+
+            <hr>
+
+            Price:
+            <span class="badge text-bg-danger">{{ hotel.hotel_price }}</span>
+            <br>
+            Offer Price:
+            <span class="badge text-bg-success">{{ hotel.hotel_offer_price }}</span>
+
+            <p class="mt-2">{{ hotel.hotel_location }}</p>
+          </div>
+
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+
+</div>
+
+{% endblock %}
